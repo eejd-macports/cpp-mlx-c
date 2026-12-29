@@ -685,3 +685,7 @@ extern "C" int mlx_fast_scaled_dot_product_attention(
   }
   return 0;
 }
+
+extern "C" int mlx_fast_sdpa_window_size_abi(void) {
+  return 1;
+}

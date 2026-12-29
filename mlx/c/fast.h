@@ -215,6 +215,15 @@ int mlx_fast_scaled_dot_product_attention(
     bool force_fused,
     const mlx_stream s);
 
+/**
+ * Overlay marker: returns 1 in a build whose mlx_fast_scaled_dot_product_attention
+ * takes the window_size argument (0001-mlx-c-sdpa-window-size.patch). The patched and
+ * the unpatched library report the same version and export the same SDPA symbol, so
+ * a consumer that calls the 11-argument form checks this symbol at run time and
+ * refuses a library without it.
+ */
+int mlx_fast_sdpa_window_size_abi(void);
+
 /**@}*/
 
 #ifdef __cplusplus
